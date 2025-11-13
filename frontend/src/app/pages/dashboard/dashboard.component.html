@@ -1,0 +1,63 @@
+<div class="space-y-4">
+  <h1 class="text-3xl font-bold">Your Quest</h1>
+
+  @if (quest === undefined) {
+    <p>Loading...</p>
+  } @else if (quest === null) {
+    <p>You don't have an active quest.</p>
+    <p>
+      <a class="underline text-blue-400 hover:text-blue-300" [routerLink]="['/statistics']">View global statistics</a>
+    </p>
+    <button (click)="createQuest()" class="bg-blue-500 hover:bg-blue-400 px-4 py-1 rounded-lg cursor-pointer">Create Quest</button>
+  } @else {
+    <p>You have <span class="text-yellow-200">{{ unsolvedCount }}</span> problems left to solve.</p>
+    <p>
+      <a class="underline text-blue-400 hover:text-blue-300" [routerLink]="['/statistics']">View global statistics</a>
+    </p>
+    <p>
+      <button (click)="completeQuest()" class="bg-green-500 hover:bg-green-400 px-4 py-1 rounded-lg cursor-pointer">Complete Quest</button>
+    </p>
+  
+    @for (problem of quest.problems; track $index) {
+      <div class="bg-gray-700 hover:bg-gray-600 rounded-2xl p-4 space-y-2">
+        <div class="flex items-start justify-between">
+          <div class="flex items-baseline gap-4">
+            <h2 class="text-xl font-semibold">{{ problem.name }}</h2>
+            <span class="text-sm italic">{{ problem.badgeUrl }}</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span>Score: <span class="text-yellow-200">{{ problem.score }}</span></span>
+            <div [class]="problem.solved ? 'text-green-400' : 'text-red-400'">
+              {{ problem.solved ? "Solved" : "Pending"}}
+            </div>
+          </div>
+        </div>
+        <p>{{ problem.description }}</p>
+        <table>
+          <tr class="border-b-2 border-b-gray-200">
+            <td class="pr-4">Mission Name</td>
+            <td class="pr-4">Difficulty</td>
+            <td class="pr-4">Solved</td>
+          </tr>
+          @for (mission of problem.mission; track $index) {
+            <tr>
+              <td class="pr-4">{{ mission.name }}</td>
+              <td class="pr-4">{{ mission.difficulty }}</td>
+                <td class="pr-4">
+                  <span [class]="mission.solved ? 'text-green-200' : 'text-red-200'">
+                    {{ mission.solved ? "Yes" : "No" }}
+                  </span>
+                  @if (!mission.solved) {
+                    <span>
+                      <a class="underline text-blue-400 hover:text-blue-300 pl-2" [routerLink]="['/mission', mission.id]">Solve...</a>
+                      ({{ mission.remainingAttempts }} attempt(s) left)
+                    </span>
+                  }
+              </td>
+            </tr>
+          }
+        </table>
+      </div>
+    }
+  }
+</div>

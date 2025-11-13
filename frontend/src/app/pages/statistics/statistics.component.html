@@ -1,0 +1,46 @@
+<div class="space-y-4">
+  <h1 class="text-3xl font-bold">Challenge Overview</h1>
+  <p>
+    <a class="underline text-blue-400 hover:text-blue-300" [routerLink]="['/dashboard']">Return to Dashboard</a>
+  </p>
+
+  @if (stats === undefined) {
+    <p>Loading...</p>
+  } @else if (stats === null) {
+    <p>Could not load stats.</p>
+  } @else {
+    <div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 items-start w-full min-w-0">
+      <div class="whitespace-nowrap font-medium">Total teams</div>
+      <div class="min-w-0 wrap-break-word">{{ stats.aggregate.totalTeams }}</div>
+      
+      <div class="whitespace-nowrap font-medium">Active quests</div>
+      <div class="min-w-0 wrap-break-word">{{ stats.aggregate.activeQuests }}</div>
+
+      <div class="whitespace-nowrap font-medium">Global effects</div>
+      <div class="min-w-0 wrap-break-word">
+        <div class="space-y-2">
+          @for (effect of stats.aggregate.globalEffects; track $index) {
+            <div class="bg-gray-700 hover:bg-gray-600 rounded-2xl p-4 space-y-1">
+              <p>{{ effect.effectType }}</p>
+              <p>Total value: {{ effect.totalValue }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="whitespace-nowrap font-medium">Teams & scores</div>
+      <div class="min-w-0 wrap-break-word">
+        <div class="space-y-2 mt-2">
+          @for (team of stats.teams; track $index) {
+            <div class="bg-gray-700 hover:bg-gray-600 rounded-2xl p-4 space-y-1">
+              <p>Name: {{ team.name }} (#{{ $index + 1 }})</p>
+              <p>Score: {{ team.score }}</p>
+              <p>Applied effects: {{ reduceEffects(team.appliedEffects) }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  }
+</div>
